@@ -1,0 +1,21 @@
+package com.anlarsinsoftware.deliverytrackingapp.feature.route.presentation.list
+
+import com.anlarsinsoftware.deliverytrackingapp.core.ui.base.UiEffect
+import com.anlarsinsoftware.deliverytrackingapp.core.ui.base.UiEvent
+import com.anlarsinsoftware.deliverytrackingapp.core.ui.base.UiState
+import com.anlarsinsoftware.deliverytrackingapp.domain.model.DailyRoute
+
+data class RouteListUiState(
+    val isLoading: Boolean = true,
+    val isFromCache: Boolean = false,
+    val isSigningOut: Boolean = false,
+    val driverName: String = "",
+    val routes: List<DailyRoute> = emptyList(),
+    val errorMessage: String? = null
+) : UiState
+
+sealed interface RouteListUiEvent : UiEvent {
+    data object SignOut : RouteListUiEvent
+}
+
+sealed interface RouteListUiEffect : UiEffect

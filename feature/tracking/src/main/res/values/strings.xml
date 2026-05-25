@@ -1,0 +1,27 @@
+<resources>
+    <string name="tracking_title">Konum ve Bildirim İzinleri</string>
+    <string name="tracking_subtitle">Uygulamanın arka planda düzenli GPS kaydı oluşturabilmesi için izinleri eksiksiz vermeniz gerekir.</string>
+    <string name="tracking_badge">Canlı Sürücü Takibi</string>
+    <string name="tracking_progress">%1$d / 3 izin hazır</string>
+    <string name="tracking_foreground_title">Ön plan konum izni</string>
+    <string name="tracking_background_title">Arka plan konum izni</string>
+    <string name="tracking_notification_title">Konum takibi aktif</string>
+    <string name="tracking_notification_body">Sürücü konumu düzenli aralıklarla güncelleniyor.</string>
+    <string name="tracking_channel_name">Sürücü Konum Takibi</string>
+    <string name="tracking_permission_granted">İzin verildi.</string>
+    <string name="tracking_permission_missing">İzin henüz verilmedi.</string>
+    <string name="tracking_permission_granted_description">Uygulama ön plandayken hassas konum kullanılabiliyor.</string>
+    <string name="tracking_permission_missing_description">Harita yönlendirmesi ve canlı takip için önce bu izin verilmelidir.</string>
+    <string name="tracking_background_granted_description">Uygulama ekranda olmasa da düzenli konum güncellemesi yapılabilir.</string>
+    <string name="tracking_background_missing_description">Saha takibinin kesilmemesi için arka plan konum izni gereklidir.</string>
+    <string name="tracking_notification_granted_description">Foreground servis bildirimi gösterilebilir.</string>
+    <string name="tracking_notification_missing_description">Android 13 ve üzeri cihazlarda bildirim izni olmadan servis başlatılamaz.</string>
+    <string name="tracking_ready_title">Takip başlatılmaya hazır</string>
+    <string name="tracking_ready_description">Tüm gerekli izinler verildi. Sürücü konumu artık arka planda da güncellenebilir.</string>
+    <string name="tracking_request_foreground">Konum İznini Ver</string>
+    <string name="tracking_request_background">Arka Plan Konumunu Ver</string>
+    <string name="tracking_request_notification">Bildirim İznini Ver</string>
+    <string name="tracking_why_foreground">Harita yönlendirmesi ve anlık takip için hassas GPS verisi gerekir.</string>
+    <string name="tracking_why_background">Ekran kapalıyken de sürücü konumunun güncellenmesi için arka plan erişimi zorunludur.</string>
+    <string name="tracking_why_notification">Android 13+ cihazlarda ön plan servisler bildirim izni olmadan çalışamaz.</string>
+</resources>

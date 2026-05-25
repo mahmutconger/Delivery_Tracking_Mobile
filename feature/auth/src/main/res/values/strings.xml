@@ -1,0 +1,22 @@
+<resources>
+    <string name="auth_title">Sürücü Girişi</string>
+    <string name="auth_subtitle">Rotalarınızı açın, canlı konum takibini başlatın ve sahadaki tüm teslimatları tek akışta yönetin.</string>
+    <string name="auth_badge">Saha Operasyonları</string>
+    <string name="auth_hero_footer">Offline-first akış sayesinde çekim gücü düşük alanlarda bile operasyonunuz devam eder.</string>
+    <string name="auth_form_title">Hesabınıza devam edin</string>
+    <string name="auth_form_subtitle">Tanımlı sürücü bilgilerinizle giriş yaparak günün görev ekranına geçin.</string>
+    <string name="auth_email_label">E-posta</string>
+    <string name="auth_password_label">Şifre</string>
+    <string name="auth_login_error_title">Giriş yapılamadı</string>
+    <string name="auth_action_login">Giriş Yap</string>
+    <string name="auth_action_go_register">Hesabın yoksa kayıt ol</string>
+    <string name="register_title">Yeni Hesap Oluştur</string>
+    <string name="register_subtitle">Sürücü hesabınızı oluşturun, doğrulamayı tamamlayın ve teslimat paneline hızlıca erişin.</string>
+    <string name="register_badge">Yeni Sürücü Kaydı</string>
+    <string name="register_hero_footer">Kayıt sonrası oturumunuz otomatik hazırlanır ve görev ekranına geçiş hızlanır.</string>
+    <string name="register_form_title">Sürücü hesabı açın</string>
+    <string name="register_form_subtitle">Geçerli e-posta ve güçlü bir şifre ile yeni saha hesabınızı oluşturun.</string>
+    <string name="register_confirm_password_label">Şifre Tekrarı</string>
+    <string name="register_error_title">Kayıt Oluşturulamadı</string>
+    <string name="register_action_create_account">Hesap Oluştur</string>
+</resources>

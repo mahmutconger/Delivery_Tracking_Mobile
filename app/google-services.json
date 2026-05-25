@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "383479402582",
+    "project_id": "deliverytracking-a788b",
+    "storage_bucket": "deliverytracking-a788b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:383479402582:android:e194afe1bf5f0c0818ebf7",
+        "android_client_info": {
+          "package_name": "com.anlarsinsoftware.deliverytrackingapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "383479402582-prgsnaemtntg5q2q34427kkk4ofp1qpp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDHmTeg7Gr4jzr7FBUyeB3jZ9LdVaja004"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "383479402582-prgsnaemtntg5q2q34427kkk4ofp1qpp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

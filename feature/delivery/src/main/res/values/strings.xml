@@ -1,0 +1,20 @@
+<resources>
+    <string name="delivery_title">Teslimatı Tamamla</string>
+    <string name="delivery_subtitle">İsterseniz teslim kanıtı olarak fotoğraf ekleyin. Fotoğraf eklemeden de teslimatı kapatabilirsiniz.</string>
+    <string name="delivery_badge_optional">Kanıt fotoğrafı opsiyonel</string>
+    <string name="delivery_badge_ready">Fotoğraf hazır</string>
+    <string name="delivery_preview_title">Seçilen teslim kanıtı</string>
+    <string name="delivery_preview_subtitle">Yükleme öncesi sıkıştırılacak ve okunabilirliği korunacak.</string>
+    <string name="delivery_camera_title">Canlı kamera önizlemesi</string>
+    <string name="delivery_camera_subtitle">Belgeyi net ve ışıklı bir alanda hizalayarak çekmeniz önerilir.</string>
+    <string name="delivery_actions_title">Teslimat aksiyonları</string>
+    <string name="delivery_actions_subtitle">Kamerayı açın, galeriden seçim yapın ya da doğrudan teslimatı tamamlayın.</string>
+    <string name="delivery_error_title">Teslimat Hatası</string>
+    <string name="delivery_success_title">Teslimat Kaydedildi</string>
+    <string name="delivery_camera_button">Kamerayı Aç</string>
+    <string name="delivery_gallery_button">Galeriden Seç</string>
+    <string name="delivery_capture_button">Fotoğraf Çek</string>
+    <string name="delivery_submit_button">Teslim Edildi Olarak İşaretle</string>
+    <string name="delivery_remove_proof">Fotoğrafı Kaldır</string>
+    <string name="delivery_submitting">İşleniyor…</string>
+</resources>
