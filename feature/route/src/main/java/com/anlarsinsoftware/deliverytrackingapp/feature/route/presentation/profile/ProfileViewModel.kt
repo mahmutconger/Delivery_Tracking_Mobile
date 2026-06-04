@@ -69,6 +69,7 @@ class ProfileViewModel @Inject constructor(
     private fun signOut() {
         viewModelScope.launch {
             signOutUseCase()
+            emitEffect(ProfileUiEffect.NavigateToLogin)
         }
     }
 }

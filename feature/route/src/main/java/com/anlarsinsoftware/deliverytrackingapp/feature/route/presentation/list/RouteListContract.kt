@@ -18,4 +18,6 @@ sealed interface RouteListUiEvent : UiEvent {
     data object SignOut : RouteListUiEvent
 }
 
-sealed interface RouteListUiEffect : UiEffect
+sealed interface RouteListUiEffect : UiEffect {
+    data object NavigateToLogin : RouteListUiEffect
+}

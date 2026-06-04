@@ -7,4 +7,27 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Design System -->
+    <color name="colorPrimary">#6E46C5</color>
+    <color name="colorPrimaryLight">#8F67E8</color>
+    <color name="colorAccent">#4D7CFE</color>
+    <color name="colorSuccess">#2FC59B</color>
+    <color name="colorWarning">#FFC857</color>
+    <color name="colorError">#FF8B73</color>
+    <color name="colorBackground">#F5F2FF</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorOnSurface">#17151F</color>
+    <color name="colorOnSurfaceVariant">#686475</color>
+    <color name="colorBorder">#DAD8E4</color>
+    <color name="chipBackground">#EDE9FE</color>
+    <color name="chipText">#6E46C5</color>
+    <color name="successBackground">#E8FAF5</color>
+    <color name="successBorder">#2FC59B</color>
+    <color name="errorBackground">#FFF0EC</color>
+    <color name="errorBorder">#FF8B73</color>
+    <color name="badgeBackground">#EDE9FE</color>
+    <color name="heroCardBg">#6E46C5</color>
+    <color name="heroCardSubtext">#C4B5F4</color>
 </resources>

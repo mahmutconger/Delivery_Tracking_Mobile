@@ -1,5 +1,83 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.DeliveryTrackingApp" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.DeliveryTrackingApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryVariant">@color/colorPrimaryLight</item>
+        <item name="colorOnPrimary">@color/colorOnPrimary</item>
+        <item name="colorSurface">@color/colorSurface</item>
+        <item name="colorOnSurface">@color/colorOnSurface</item>
+        <item name="colorError">@color/colorError</item>
+        <item name="android:windowBackground">@color/colorBackground</item>
+
+        <!-- Varsayılan kart stili -->
+        <item name="materialCardViewStyle">@style/App.CardView</item>
+        <!-- Varsayılan buton stili -->
+        <item name="materialButtonStyle">@style/App.Button.Primary</item>
+        <item name="materialButtonOutlinedStyle">@style/App.Button.Secondary</item>
+        <!-- Varsayılan text field stili -->
+        <item name="textInputStyle">@style/App.TextInputLayout</item>
+    </style>
+
+    <!-- Kart -->
+    <style name="App.CardView" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">24dp</item>
+        <item name="cardElevation">6dp</item>
+        <item name="cardBackgroundColor">@color/colorSurface</item>
+    </style>
+
+    <!-- Birincil buton -->
+    <style name="App.Button.Primary" parent="Widget.MaterialComponents.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="cornerRadius">22dp</item>
+        <item name="backgroundTint">@color/colorPrimary</item>
+        <item name="android:textColor">@color/colorOnPrimary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingBottom">16dp</item>
+    </style>
+
+    <!-- İkincil (outlined) buton -->
+    <style name="App.Button.Secondary" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="cornerRadius">22dp</item>
+        <item name="strokeColor">@color/colorBorder</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:textColor">@color/colorPrimary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingBottom">16dp</item>
+        <item name="rippleColor">@color/chipBackground</item>
+    </style>
+
+    <!-- Text input -->
+    <style name="App.TextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+        <item name="boxStrokeColor">@color/colorPrimaryLight</item>
+        <item name="hintTextColor">@color/colorPrimary</item>
+    </style>
+
+    <!-- Hero kartı (koyu arka plan) -->
+    <style name="App.CardView.Hero" parent="App.CardView">
+        <item name="cardBackgroundColor">@color/heroCardBg</item>
+        <item name="cardCornerRadius">28dp</item>
+        <item name="cardElevation">8dp</item>
+    </style>
+
+    <!-- Küçük chip/badge -->
+    <style name="App.Chip" parent="Widget.MaterialComponents.Chip.Entry">
+        <item name="chipBackgroundColor">@color/chipBackground</item>
+        <item name="android:textColor">@color/chipText</item>
+        <item name="chipMinHeight">32dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="chipCornerRadius">99dp</item>
+    </style>
+
 </resources>

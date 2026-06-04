@@ -98,6 +98,7 @@ class RouteListViewModel @Inject constructor(
             updateState { copy(isSigningOut = true) }
             signOutUseCase()
             updateState { copy(isSigningOut = false) }
+            emitEffect(RouteListUiEffect.NavigateToLogin)
         }
     }
 }

@@ -79,11 +79,14 @@ class RegisterViewModel @Inject constructor(
 
                 AppResult.Loading -> Unit
 
-                is AppResult.Success -> updateState {
-                    copy(
-                        isLoading = false,
-                        errorMessage = null
-                    )
+                is AppResult.Success -> {
+                    updateState {
+                        copy(
+                            isLoading = false,
+                            errorMessage = null
+                        )
+                    }
+                    emitEffect(RegisterUiEffect.NavigateToHome)
                 }
             }
         }

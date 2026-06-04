@@ -22,4 +22,6 @@ sealed interface RegisterUiEvent : UiEvent {
     data object Submit : RegisterUiEvent
 }
 
-sealed interface RegisterUiEffect : UiEffect
+sealed interface RegisterUiEffect : UiEffect {
+    data object NavigateToHome : RegisterUiEffect
+}

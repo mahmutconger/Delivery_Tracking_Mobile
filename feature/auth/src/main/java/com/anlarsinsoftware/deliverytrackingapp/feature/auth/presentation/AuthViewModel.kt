@@ -83,6 +83,7 @@ class AuthViewModel @Inject constructor(
                             errorMessage = null
                         )
                     }
+                    emitEffect(AuthUiEffect.NavigateToHome)
                 }
             }
         }

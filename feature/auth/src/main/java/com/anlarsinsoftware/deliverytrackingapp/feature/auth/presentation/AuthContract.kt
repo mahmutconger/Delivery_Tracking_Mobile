@@ -20,4 +20,6 @@ sealed interface AuthUiEvent : UiEvent {
     data object ErrorShown : AuthUiEvent
 }
 
-sealed interface AuthUiEffect : UiEffect
+sealed interface AuthUiEffect : UiEffect {
+    data object NavigateToHome : AuthUiEffect
+}

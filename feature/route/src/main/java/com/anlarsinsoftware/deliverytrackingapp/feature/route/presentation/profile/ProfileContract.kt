@@ -20,4 +20,6 @@ sealed interface ProfileUiEvent : UiEvent {
     data object SignOut : ProfileUiEvent
 }
 
-sealed interface ProfileUiEffect : UiEffect
+sealed interface ProfileUiEffect : UiEffect {
+    data object NavigateToLogin : ProfileUiEffect
+}
