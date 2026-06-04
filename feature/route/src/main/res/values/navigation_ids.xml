@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="routeListFragment" type="id" />
+    <item name="routeDetailFragment" type="id" />
+    <item name="profileFragment" type="id" />
+    <item name="action_route_list_to_route_detail" type="id" />
+    <item name="action_route_list_to_tracking" type="id" />
+    <item name="action_route_list_to_profile" type="id" />
+    <item name="action_route_list_to_login" type="id" />
+    <item name="action_route_detail_to_delivery" type="id" />
+    <item name="action_profile_to_login" type="id" />
+    <item name="action_profile" type="id" />
+</resources>

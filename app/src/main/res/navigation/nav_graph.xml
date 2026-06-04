@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@+id/splashFragment">
+
+    <!-- Splash -->
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.anlarsinsoftware.deliverytrackingapp.navigation.SplashFragment"
+        android:label="Splash">
+        <action
+            android:id="@+id/action_splash_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_splash_to_route_list"
+            app:destination="@id/routeListFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Auth -->
+    <fragment
+        android:id="@id/loginFragment"
+        android:name="com.anlarsinsoftware.deliverytrackingapp.feature.auth.presentation.LoginFragment"
+        android:label="Giriş"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@id/action_login_to_register"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@id/action_login_to_route_list"
+            app:destination="@id/routeListFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@id/registerFragment"
+        android:name="com.anlarsinsoftware.deliverytrackingapp.feature.auth.presentation.RegisterFragment"
+        android:label="Kayıt"
+        tools:layout="@layout/fragment_register">
+        <action
+            android:id="@id/action_register_to_route_list"
+            app:destination="@id/routeListFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Ana ekranlar -->
+    <fragment
+        android:id="@id/routeListFragment"
+        android:name="com.anlarsinsoftware.deliverytrackingapp.feature.route.presentation.list.RouteListFragment"
+        android:label="Rotalar"
+        tools:layout="@layout/fragment_route_list">
+        <action
+            android:id="@id/action_route_list_to_route_detail"
+            app:destination="@id/routeDetailFragment" />
+        <action
+            android:id="@id/action_route_list_to_tracking"
+            app:destination="@id/trackingPermissionFragment" />
+        <action
+            android:id="@id/action_route_list_to_profile"
+            app:destination="@id/profileFragment" />
+        <action
+            android:id="@id/action_route_list_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/routeListFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@id/routeDetailFragment"
+        android:name="com.anlarsinsoftware.deliverytrackingapp.feature.route.presentation.detail.RouteDetailFragment"
+        android:label="Rota Detayı">
+        <argument
+            android:name="routeId"
+            app:argType="string" />
+        <action
+            android:id="@id/action_route_detail_to_delivery"
+            app:destination="@id/deliveryFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@id/deliveryFragment"
+        android:name="com.anlarsinsoftware.deliverytrackingapp.feature.delivery.presentation.DeliveryFragment"
+        android:label="Teslimat">
+        <argument
+            android:name="routeId"
+            app:argType="string" />
+        <argument
+            android:name="stopId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@id/profileFragment"
+        android:name="com.anlarsinsoftware.deliverytrackingapp.feature.route.presentation.profile.ProfileFragment"
+        android:label="Profil"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@id/action_profile_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/routeListFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@id/trackingPermissionFragment"
+        android:name="com.anlarsinsoftware.deliverytrackingapp.feature.tracking.presentation.TrackingPermissionFragment"
+        android:label="Konum İzni"
+        tools:layout="@layout/fragment_tracking_permission" />
+
+</navigation>
