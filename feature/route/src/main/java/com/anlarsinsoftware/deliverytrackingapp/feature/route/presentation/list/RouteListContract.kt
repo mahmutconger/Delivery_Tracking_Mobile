@@ -7,6 +7,8 @@ import com.anlarsinsoftware.deliverytrackingapp.domain.model.DailyRoute
 
 data class RouteListUiState(
     val isLoading: Boolean = true,
+    /** Kullanıcı Yenile'ye bastığında true; ilk açılıştaki [isLoading] ile karışmasın diye ayrı. */
+    val isRefreshing: Boolean = false,
     val isFromCache: Boolean = false,
     val isSigningOut: Boolean = false,
     val driverName: String = "",
@@ -16,6 +18,8 @@ data class RouteListUiState(
 
 sealed interface RouteListUiEvent : UiEvent {
     data object SignOut : RouteListUiEvent
+
+    data object Refresh : RouteListUiEvent
 }
 
 sealed interface RouteListUiEffect : UiEffect {

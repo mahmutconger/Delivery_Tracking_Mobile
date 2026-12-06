@@ -60,6 +60,9 @@ class RouteListFragment : Fragment() {
         binding.btnSignOut.setOnClickListener {
             viewModel.onEvent(RouteListUiEvent.SignOut)
         }
+        binding.btnRefresh.setOnClickListener {
+            viewModel.onEvent(RouteListUiEvent.Refresh)
+        }
         binding.cardSummary.setOnClickListener {
             findNavController().navigate(R.id.action_route_list_to_profile)
         }
@@ -102,6 +105,10 @@ class RouteListFragment : Fragment() {
         binding.rvRoutes.isVisible = !state.isLoading && state.routes.isNotEmpty()
         adapter.submitList(state.routes)
         binding.btnSignOut.isEnabled = !state.isSigningOut
+        binding.btnRefresh.isEnabled = !state.isRefreshing
+        binding.btnRefresh.text = getString(
+            if (state.isRefreshing) R.string.route_refreshing_button else R.string.route_refresh_button
+        )
     }
 
     private fun handleEffect(effect: RouteListUiEffect) {

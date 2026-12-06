@@ -31,17 +31,36 @@ class RouteListViewModel @Inject constructor(
     override fun onEvent(event: RouteListUiEvent) {
         when (event) {
             RouteListUiEvent.SignOut -> signOut()
+            RouteListUiEvent.Refresh -> refresh()
         }
     }
 
-    private fun observeRoutes() {
-        viewModelScope.launch {
+    private fun refresh() {
+        if (uiState.value.isRefreshing) return
+        observeRoutes(isManualRefresh = true)
+    }
+
+    /**
+     * Rota akışını kurar; [isManualRefresh] ile çağrıldığında mevcut dinleyiciyi kapatıp
+     * baştan kurar.
+     *
+     * Firestore dinleyicisi zaten canlı olduğu için normalde veri kendiliğinden güncelleniyor.
+     * Yenile'nin asıl işi, dinleyici bir hatayla (izin, ağ) sonlandığında ya da oturum bilgisi
+     * değiştiğinde akışı yeniden ayağa kaldırmak.
+     */
+    private fun observeRoutes(isManualRefresh: Boolean = false) {
+        observeRoutesJob?.cancel()
+        observeRoutesJob = viewModelScope.launch {
+            if (isManualRefresh) {
+                updateState { copy(isRefreshing = true, errorMessage = null) }
+            }
             when (val sessionResult = getCurrentUserSessionUseCase()) {
                 is AppResult.Success -> {
                     val session = sessionResult.data ?: run {
                         updateState {
                             copy(
                                 isLoading = false,
+                                isRefreshing = false,
                                 errorMessage = "Aktif sürücü oturumu bulunamadı."
                             )
                         }
@@ -50,32 +69,32 @@ class RouteListViewModel @Inject constructor(
                     updateState {
                         copy(driverName = session.displayName.orEmpty())
                     }
-                    observeRoutesJob?.cancel()
-                    observeRoutesJob = viewModelScope.launch {
-                        observeDailyRoutesUseCase(
-                            driverId = session.userId,
-                            routeDate = LocalDate.now().toString()
-                        ).collectLatest { result ->
-                            when (result) {
-                                is AppResult.Error -> updateState {
-                                    copy(
-                                        isLoading = false,
-                                        errorMessage = result.message
-                                    )
-                                }
+                    observeDailyRoutesUseCase(
+                        driverId = session.userId,
+                        routeDate = LocalDate.now().toString()
+                    ).collectLatest { result ->
+                        when (result) {
+                            is AppResult.Error -> updateState {
+                                copy(
+                                    isLoading = false,
+                                    isRefreshing = false,
+                                    errorMessage = result.message
+                                )
+                            }
 
-                                AppResult.Loading -> updateState {
-                                    copy(isLoading = true)
-                                }
+                            AppResult.Loading -> updateState {
+                                // Yenilemede liste ekranda kalsın, tam ekran göstergeye dönmesin.
+                                copy(isLoading = if (isManualRefresh) isLoading else true)
+                            }
 
-                                is AppResult.Success -> updateState {
-                                    copy(
-                                        isLoading = false,
-                                        isFromCache = result.fromCache,
-                                        routes = result.data,
-                                        errorMessage = null
-                                    )
-                                }
+                            is AppResult.Success -> updateState {
+                                copy(
+                                    isLoading = false,
+                                    isRefreshing = false,
+                                    isFromCache = result.fromCache,
+                                    routes = result.data,
+                                    errorMessage = null
+                                )
                             }
                         }
                     }
@@ -84,6 +103,7 @@ class RouteListViewModel @Inject constructor(
                 is AppResult.Error -> updateState {
                     copy(
                         isLoading = false,
+                        isRefreshing = false,
                         errorMessage = sessionResult.message
                     )
                 }

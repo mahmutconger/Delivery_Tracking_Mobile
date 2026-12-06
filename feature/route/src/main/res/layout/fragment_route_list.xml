@@ -239,23 +239,39 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
                 android:layout_marginBottom="12dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="@string/route_section_title"
-                    android:textSize="17sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/colorOnSurface" />
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <TextView
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/route_section_title"
+                        android:textSize="17sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorOnSurface" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/route_section_subtitle"
+                        android:textSize="13sp"
+                        android:textColor="@color/colorOnSurfaceVariant" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRefresh"
+                    style="@style/App.Button.Compact"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/route_section_subtitle"
-                    android:textSize="13sp"
-                    android:textColor="@color/colorOnSurfaceVariant" />
+                    android:layout_marginStart="12dp"
+                    android:text="@string/route_refresh_button" />
             </LinearLayout>
 
             <!-- Rota listesi -->
