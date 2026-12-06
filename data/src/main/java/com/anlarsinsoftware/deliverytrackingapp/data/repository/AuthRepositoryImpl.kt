@@ -18,10 +18,18 @@ class AuthRepositoryImpl @Inject constructor(
     private val dispatcherProvider: DispatcherProvider
 ) : AuthRepository {
 
-    override suspend fun signUp(email: String, password: String): AppResult<DriverSession> {
+    override suspend fun signUp(
+        email: String,
+        password: String,
+        displayName: String
+    ): AppResult<DriverSession> {
         return withContext(dispatcherProvider.io) {
             try {
-                val user = remoteDataSource.signUp(email = email, password = password)
+                val user = remoteDataSource.signUp(
+                    email = email,
+                    password = password,
+                    displayName = displayName
+                )
                 val phoneNumber = remoteDataSource.fetchDriverPhoneNumber(user.uid)
                 val session = user.toDomainModel(phoneNumber = phoneNumber)
                 localDataSource.saveUserSession(session)

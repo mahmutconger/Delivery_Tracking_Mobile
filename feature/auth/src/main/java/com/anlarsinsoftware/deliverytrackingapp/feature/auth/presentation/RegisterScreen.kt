@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -38,6 +38,7 @@ fun RegisterRoute(
 
     RegisterScreen(
         uiState = uiState,
+        onDisplayNameChanged = { viewModel.onEvent(RegisterUiEvent.DisplayNameChanged(it)) },
         onEmailChanged = { viewModel.onEvent(RegisterUiEvent.EmailChanged(it)) },
         onPasswordChanged = { viewModel.onEvent(RegisterUiEvent.PasswordChanged(it)) },
         onConfirmPasswordChanged = { viewModel.onEvent(RegisterUiEvent.ConfirmPasswordChanged(it)) },
@@ -48,6 +49,7 @@ fun RegisterRoute(
 @Composable
 private fun RegisterScreen(
     uiState: RegisterUiState,
+    onDisplayNameChanged: (String) -> Unit,
     onEmailChanged: (String) -> Unit,
     onPasswordChanged: (String) -> Unit,
     onConfirmPasswordChanged: (String) -> Unit,
@@ -61,6 +63,7 @@ private fun RegisterScreen(
     PremiumScreenBackground(modifier = Modifier.fillMaxSize()) {
         RegisterContent(
             uiState = uiState,
+            onDisplayNameChanged = onDisplayNameChanged,
             onEmailChanged = onEmailChanged,
             onPasswordChanged = onPasswordChanged,
             onConfirmPasswordChanged = onConfirmPasswordChanged,
@@ -73,6 +76,7 @@ private fun RegisterScreen(
 @Composable
 private fun RegisterContent(
     uiState: RegisterUiState,
+    onDisplayNameChanged: (String) -> Unit,
     onEmailChanged: (String) -> Unit,
     onPasswordChanged: (String) -> Unit,
     onConfirmPasswordChanged: (String) -> Unit,
@@ -82,7 +86,7 @@ private fun RegisterContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .statusBarsPadding()
+            .safeDrawingPadding()
             .padding(innerPadding)
             .padding(horizontal = 20.dp, vertical = 24.dp)
             .verticalScroll(rememberScrollState()),
@@ -115,6 +119,20 @@ private fun RegisterContent(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(4.dp))
+
+                PremiumTextField(
+                    value = uiState.displayName,
+                    onValueChange = onDisplayNameChanged,
+                    label = stringResource(R.string.register_display_name_label),
+                    isError = uiState.displayNameError != null
+                )
+                uiState.displayNameError?.let { message ->
+                    Text(
+                        text = message,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
 
                 PremiumTextField(
                     value = uiState.email,

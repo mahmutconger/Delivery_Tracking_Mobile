@@ -17,10 +17,20 @@ class FirebaseAuthRemoteDataSource @Inject constructor(
     private val firestore: FirebaseFirestore
 ) : AuthRemoteDataSource {
 
-    override suspend fun signUp(email: String, password: String): FirebaseUser {
+    override suspend fun signUp(
+        email: String,
+        password: String,
+        displayName: String
+    ): FirebaseUser {
         val user = firebaseAuth.createUserWithEmailAndPassword(email, password).await().user
             ?: throw IllegalStateException("Kullanıcı hesabı oluşturulamadı.")
-        syncDriverProfile(user, isNewAccount = true)
+        val requestedName = displayName.trim().ifBlank { null }
+        if (requestedName != null) {
+            user.updateProfile(
+                UserProfileChangeRequest.Builder().setDisplayName(requestedName).build()
+            ).await()
+        }
+        syncDriverProfile(user, isNewAccount = true, preferredDisplayName = requestedName)
         return user
     }
 
@@ -66,9 +76,13 @@ class FirebaseAuthRemoteDataSource @Inject constructor(
             .await()
     }
 
-    private suspend fun syncDriverProfile(user: FirebaseUser, isNewAccount: Boolean) {
-        val displayName = user.displayName
-            ?.ifBlank { null }
+    private suspend fun syncDriverProfile(
+        user: FirebaseUser,
+        isNewAccount: Boolean,
+        preferredDisplayName: String? = null
+    ) {
+        val displayName = preferredDisplayName
+            ?: user.displayName?.ifBlank { null }
             ?: user.email?.substringBefore("@")
             ?: user.uid
 
