@@ -1,0 +1,75 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Yönetim paneli rolleri.
+    //
+    // role, Admin SDK ile atanan bir custom claim. Şu an projede claim atayan hiçbir
+    // mekanizma yok (Cloud Function yok), yani bu fonksiyon herkes için false dönüyor ve
+    // yalnızca aşağıdaki sahiplik kuralları geçerli oluyor. Claim atanana kadar panel
+    // erişimi de çalışmaz; sürücü uygulaması ise etkilenmez.
+    function hasRole() {
+      return isSignedIn() &&
+        (request.auth.token.role == 'admin' ||
+         request.auth.token.role == 'dispatcher');
+    }
+
+    // Rota dokümanı sürücüye ait mi? (stops alt koleksiyonu için)
+    function ownsRoute(routeId) {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/daily_routes/$(routeId)).data.driverId == request.auth.uid;
+    }
+
+    // Sürücü profili — girişte FirebaseAuthRemoteDataSource.syncDriverProfile() buraya yazıyor.
+    match /drivers/{driverId} {
+      allow read: if isOwner(driverId) || hasRole();
+      allow create, update: if isOwner(driverId);
+      allow delete: if false;
+    }
+
+    // Canlı konum — DriverLocationForegroundService her güncellemede yazıyor.
+    match /drivers_location/{driverId} {
+      allow read: if isOwner(driverId) || hasRole();
+      allow create, update: if isOwner(driverId) &&
+        request.resource.data.driverId == driverId;
+      allow delete: if false;
+    }
+
+    // Günlük rotalar — uygulama yalnızca okuyor, oluşturma backend/konsol işi.
+    match /daily_routes/{routeId} {
+      allow read: if hasRole() ||
+        (isSignedIn() && resource.data.driverId == request.auth.uid);
+      allow write: if false;
+
+      // Duraklar — sürücü sadece teslimat durumu alanlarını güncelleyebilir.
+      match /stops/{stopId} {
+        allow read: if hasRole() || ownsRoute(routeId);
+        allow update: if ownsRoute(routeId) &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'deliveredAt', 'proofImagePath', 'proofUploadState']);
+        allow create, delete: if false;
+      }
+    }
+
+    // Bildirimler — yalnızca okunur, yazma backend işi.
+    match /notifications/{notificationId} {
+      allow read: if hasRole() ||
+        (isSignedIn() && resource.data.driverId == request.auth.uid);
+      allow write: if false;
+    }
+
+    // Tanımlanmamış her şey kapalı.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
