@@ -30,10 +30,12 @@ class GetCurrentUserSessionUseCaseTest {
     private class FakeAuthRepository(
         private val result: AppResult<DriverSession?>
     ) : AuthRepository {
-        override suspend fun signUp(email: String, password: String) = AppResult.Error("Yok")
+        override suspend fun signUp(email: String, password: String, displayName: String) =
+            AppResult.Error("Yok")
         override suspend fun signIn(email: String, password: String) = AppResult.Error("Yok")
         override suspend fun signOut() = AppResult.Success(Unit)
         override fun observeAuthState() = kotlinx.coroutines.flow.emptyFlow<DriverSession?>()
         override suspend fun getCurrentUserSession(): AppResult<DriverSession?> = result
+        override suspend fun updateDisplayName(displayName: String) = AppResult.Success(Unit)
     }
 }

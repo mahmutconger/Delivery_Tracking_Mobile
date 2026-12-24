@@ -4,7 +4,7 @@ import com.google.firebase.auth.FirebaseUser
 import kotlinx.coroutines.flow.Flow
 
 interface AuthRemoteDataSource {
-    suspend fun signUp(email: String, password: String): FirebaseUser
+    suspend fun signUp(email: String, password: String, displayName: String): FirebaseUser
     suspend fun signIn(email: String, password: String): FirebaseUser
     suspend fun signOut()
     fun observeAuthState(): Flow<FirebaseUser?>

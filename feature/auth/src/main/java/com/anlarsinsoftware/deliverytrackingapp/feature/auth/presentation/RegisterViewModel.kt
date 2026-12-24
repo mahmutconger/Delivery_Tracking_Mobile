@@ -19,6 +19,10 @@ class RegisterViewModel @Inject constructor(
 
     override fun onEvent(event: RegisterUiEvent) {
         when (event) {
+            is RegisterUiEvent.DisplayNameChanged -> updateState {
+                copy(displayName = event.value, displayNameError = null, errorMessage = null)
+            }
+
             is RegisterUiEvent.EmailChanged -> updateState {
                 copy(email = event.value, emailError = null, errorMessage = null)
             }
@@ -46,10 +50,18 @@ class RegisterViewModel @Inject constructor(
             currentState.confirmPassword != currentState.password -> "Şifreler birbiriyle eşleşmiyor."
             else -> null
         }
+        val trimmedDisplayName = currentState.displayName.trim()
+        val displayNameError = when {
+            trimmedDisplayName.isBlank() -> "Ad soyad alanı boş bırakılamaz."
+            trimmedDisplayName.length < MINIMUM_DISPLAY_NAME_LENGTH ->
+                "Ad soyad en az $MINIMUM_DISPLAY_NAME_LENGTH karakter olmalıdır."
+            else -> null
+        }
 
-        if (!validation.isSuccess || confirmPasswordError != null) {
+        if (!validation.isSuccess || confirmPasswordError != null || displayNameError != null) {
             updateState {
                 copy(
+                    displayNameError = displayNameError,
                     emailError = validation.emailError,
                     passwordError = validation.passwordError,
                     confirmPasswordError = confirmPasswordError
@@ -62,6 +74,7 @@ class RegisterViewModel @Inject constructor(
             updateState {
                 copy(
                     isLoading = true,
+                    displayNameError = null,
                     emailError = null,
                     passwordError = null,
                     confirmPasswordError = null,
@@ -69,7 +82,12 @@ class RegisterViewModel @Inject constructor(
                 )
             }
 
-            when (val result = signUpUseCase(currentState.email.trim(), currentState.password)) {
+            val result = signUpUseCase(
+                email = currentState.email.trim(),
+                password = currentState.password,
+                displayName = trimmedDisplayName
+            )
+            when (result) {
                 is AppResult.Error -> updateState {
                     copy(
                         isLoading = false,
@@ -90,5 +108,9 @@ class RegisterViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    private companion object {
+        const val MINIMUM_DISPLAY_NAME_LENGTH = 3
     }
 }

@@ -51,10 +51,15 @@ class AuthViewModelTest {
     private class FakeAuthRepository(
         private val result: AppResult<DriverSession>
     ) : AuthRepository {
-        override suspend fun signUp(email: String, password: String): AppResult<DriverSession> = result
+        override suspend fun signUp(
+            email: String,
+            password: String,
+            displayName: String
+        ): AppResult<DriverSession> = result
         override suspend fun signIn(email: String, password: String): AppResult<DriverSession> = result
         override suspend fun signOut(): AppResult<Unit> = AppResult.Success(Unit)
         override fun observeAuthState() = kotlinx.coroutines.flow.emptyFlow<DriverSession?>()
         override suspend fun getCurrentUserSession(): AppResult<DriverSession?> = AppResult.Success(null)
+        override suspend fun updateDisplayName(displayName: String) = AppResult.Success(Unit)
     }
 }

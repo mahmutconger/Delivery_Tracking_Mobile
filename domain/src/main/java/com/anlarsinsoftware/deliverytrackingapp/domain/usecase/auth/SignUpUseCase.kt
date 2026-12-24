@@ -8,7 +8,15 @@ import javax.inject.Inject
 class SignUpUseCase @Inject constructor(
     private val authRepository: AuthRepository
 ) {
-    suspend operator fun invoke(email: String, password: String): AppResult<DriverSession> {
-        return authRepository.signUp(email = email, password = password)
+    suspend operator fun invoke(
+        email: String,
+        password: String,
+        displayName: String
+    ): AppResult<DriverSession> {
+        return authRepository.signUp(
+            email = email,
+            password = password,
+            displayName = displayName
+        )
     }
 }

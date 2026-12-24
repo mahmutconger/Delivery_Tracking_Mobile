@@ -2,6 +2,7 @@ package com.anlarsinsoftware.deliverytrackingapp.data.datasource.remote.notifica
 
 import com.anlarsinsoftware.deliverytrackingapp.core.common.result.AppResult
 import com.anlarsinsoftware.deliverytrackingapp.domain.model.DriverNotification
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import javax.inject.Inject
@@ -10,14 +11,23 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 
 class FirestoreNotificationRemoteDataSource @Inject constructor(
-    private val firestore: FirebaseFirestore
+    private val firestore: FirebaseFirestore,
+    private val firebaseAuth: FirebaseAuth
 ) : NotificationRemoteDataSource {
 
     override fun observeNotificationsForRoute(
         routeId: String
     ): Flow<AppResult<List<DriverNotification>>> = callbackFlow {
         trySend(AppResult.Loading)
+        val driverId = firebaseAuth.currentUser?.uid
+        if (driverId == null) {
+            trySend(AppResult.Error(message = "Bildirimler için oturum bulunamadı."))
+            awaitClose { }
+            return@callbackFlow
+        }
+        // driverId filtresi güvenlik kuralının liste sorgusunu kabul etmesi için zorunlu.
         val registration = firestore.collection(NOTIFICATIONS_COLLECTION)
+            .whereEqualTo("driverId", driverId)
             .whereEqualTo("routeId", routeId)
             .orderBy("createdAt")
             .addSnapshotListener { snapshot, error ->
